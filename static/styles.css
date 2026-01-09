@@ -1,0 +1,48 @@
+* {
+    /* color: white; */
+    font-family: sans-serif;
+}
+
+body {
+    min-height: 100%;
+
+    background-color: rgb(156, 156, 180);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.unselectable-element {
+  -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none; /* Safari */
+  -khtml-user-select: none; /* Konqueror HTML */
+  -moz-user-select: none; /* Old versions of Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Non-prefixed version, currently supported by all modern browsers */
+}
+
+#main-container {
+    width: 95%;
+    max-width: 900px;
+
+    min-height: 70vh;
+
+    margin-inline: auto;
+
+    background-color: rgb(236, 236, 255);
+
+    padding: 16px;
+}
+
+.poke-card {
+    background-color: rgb(255, 255, 255);
+    transition: background-color 0.3s ease-in-out, outline 0.2s ease-in-out;
+    outline: 0px solid rgb(255, 255, 255);
+}
+
+.poke-card-selected {
+    background-color: rgb(199, 248, 206);
+    outline: 5px solid rgb(30, 255, 0);
+    outline-offset: 0px;
+}

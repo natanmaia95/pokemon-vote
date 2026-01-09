@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Voto enviado!</h3>
+<p>Você votou no número {{vote_id}}.</p>
+<div style="display:flex; justify-content:center; align-items:center; gap:16px; height:70vh;">
+    <a href="{{url_for("get_home")}}" class="btn btn-primary btn-lg">Voltar para o Início</a>
+    
+    <a href="{{url_for("get_results")}}" class="btn btn-primary btn-lg">Ver Resultados</a>
+</div>
+{% endblock %}
+

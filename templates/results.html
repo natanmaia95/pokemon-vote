@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Resultados</h3>
+<div style="display:flex; flex-direction:column; gap: 10px;  margin-right: 16px">
+    {% for poke in pokemon_list %}
+    <div style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:16px">
+        <div style="max-width:160px; width:160px;">
+            {% include 'pokemon_card.html' %}
+        </div>
+        
+        <h1>{{poke.votes}}</h1>
+
+        <div style="width:600px;">
+            <div style="width: calc(100% * {{poke.votes / max_votes}}); height:32px; background-color:blue; border-radius:8px;"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="card poke-card" onclick="selectPokemon('{{ poke.id }}', this)" style="cursor: pointer; border: 1px solid #ccc; padding: 5px;">
+    <img class="bd-placeholder-img card-img-top unselectable-element" src="{{ poke.sprite_url }}" alt="{{ poke.name }}" style="width:auto;aspect-ratio:1;">
+    
+    <div class="card-body" style="padding: 4px 4px;">
+        <h5 class="card-title mb-0">N° {{ poke.id }}</h5>
+        <p class="mb-0">{{poke.name.capitalize()}}</p>
+    </div>
+</div>

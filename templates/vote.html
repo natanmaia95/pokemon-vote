@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="/vote" method="GET">
+    <div class="input-group mb-3">
+        <input type="text" name="search" placeholder="Search..." value="{{ query }}" class="form-control">
+        <span>
+            <button type="submit" class="btn btn-secondary" style="border-top-left-radius:0px; border-bottom-left-radius:0px">Pesquisar</button>
+        </span>
+    </div>
+    
+
+</form>
+
+<form action="/vote" method="POST">
+    <input type="hidden" name="selected_pokemon" id="selected_pokemon" value="">
+
+    <div class="pokemon-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-height: 70vh; overflow-y: scroll; padding: 8px;">
+        {% for poke in pokemon_list %}
+            {% include 'pokemon_card.html' %}
+        {% endfor %}
+    </div>
+
+    <div class="mt-3 gap-4" style="display:flex; align-items:center; justify-content:center;">
+        <h5 id="selected_text" class="m-0">Selecionado: [Nenhum]</h5>
+        <button id="btn_submit" type="submit" class="btn btn-primary">Votar</button>
+    </div>
+    
+</form>
+
+<script>
+    //default
+    document.getElementById('selected_pokemon').value = new String(0);
+    document.getElementById('btn_submit').disabled = true;
+
+    function selectPokemon(pokemon_id, element) {
+        // 1. Set the hidden input value
+        document.getElementById('selected_pokemon').value = new String(pokemon_id);
+
+        document.getElementById('selected_text').textContent  = "Selecionado: [" + new String(pokemon_id) + "]";
+
+        document.getElementById('btn_submit').disabled = false;
+        
+        // 2. Remove 'active' class from all cards and add to the clicked one
+        document.querySelectorAll('.poke-card').forEach(card => card.classList.remove("poke-card-selected"));
+        element.classList.add("poke-card-selected");
+    }
+</script>
+{% endblock %}
+
